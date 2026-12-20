@@ -818,6 +818,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     fun switchToAudioMode() {
+        // the player might not be connected yet, e.g. when the video is still loading
+        if (!::playerController.isInitialized) return
+
         playerController.sendCustomCommand(
             AbstractPlayerService.runPlayerActionCommand,
             bundleOf(PlayerCommand.TOGGLE_AUDIO_ONLY_MODE.name to true)
